@@ -10,7 +10,7 @@ int main()
     int dose[MAX][5] = {0};
     int count = 0;
     int choice, sno, d, i, j, total;
-
+    char dosedate[50][5][11];
     do
     {
         printf("\n===== VACCINATION RECORD TRACKER =====\n");
@@ -61,7 +61,6 @@ int main()
                 {
                     printf("Enter dose number (1-5): ");
                     scanf("%d", &d);
-
                     if(d < 1 || d > 5)
                     {
                         printf("Invalid dose number!\n");
@@ -70,8 +69,17 @@ int main()
                     {
                         printf("This dose is already marked given.\n");
                     }
+                    //checking previous dose
+                    else if(d>1 && dose[sno-1][d-2]==0)
+                    {
+                        printf("Complete the previous dose first\n");
+                    }
                     else
                     {
+                        //adding dose date
+                        printf("Enter the vaccination date(DD-MM-YYYY):");
+                        scanf("%10s",dosedate[sno-1][d-1]);
+                        
                         dose[sno - 1][d - 1] = 1;
                         printf("Dose marked as given successfully!\n");
                     }
@@ -101,7 +109,27 @@ int main()
                         }
 
                         printf("%-5d %-20s %-12s %d/5\n",
-                               i + 1, name[i], dob[i], total);
+                               i + 1, name[i], dob[i],total);
+                        
+                       
+                        // ADDED: Display vaccination status and dates
+                         printf("Vaccination Details:\n");
+
+                        for(j = 0; j < 5; j++)
+                        {
+                            if(dose[i][j] == 1)
+                            {
+                                printf("Dose %d: Given | Date: %s\n",
+                                j + 1, dosedate[i][j]);
+                                
+                            }
+                            else
+                            {
+                                printf("Dose %d: Not Given\n", j + 1);
+                                
+                            }
+                            
+                        }
                     }
                 }
                 break;
